@@ -6,8 +6,6 @@ import { EmailStepProps } from './EmailStep.types';
 
 function EmailStep({ onNext, defaultEmail = '', defaultName = '' }: EmailStepProps) {
   const handleSubmit = (data: EmailStepFormData) => {
-    console.log('handleSubmit', data);
-    
     onNext(data.email.trim(), data.name.trim());
   };
 

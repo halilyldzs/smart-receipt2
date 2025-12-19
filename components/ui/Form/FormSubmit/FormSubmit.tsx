@@ -16,8 +16,6 @@ function FormSubmitRoot({
 
 
   const submit = () => {
-    console.log('submit');
-    
     handleSubmit(onSubmit)();
   }
 

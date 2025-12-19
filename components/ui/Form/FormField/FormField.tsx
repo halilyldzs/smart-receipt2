@@ -21,12 +21,6 @@ function FormFieldContent({
         field: { onChange, onBlur, value }, 
         fieldState: { error }
       }) => {
-        console.log(`Field "${name}":`, {
-          value,
-          error: error?.message,
-          hasError: !!error
-        });
-
         return (
           <>
             {typeof children === 'function' 

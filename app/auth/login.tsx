@@ -41,7 +41,6 @@ export default function LoginScreen() {
   const onSubmit = async (data: LoginFormData) => {
     try {
       // Login logic here
-      console.log('Login with:', data);
       
       // Simulate API call
       await new Promise((resolve) => setTimeout(resolve, 1000));
@@ -79,7 +78,6 @@ export default function LoginScreen() {
               onBlur={onBlur}
               keyboardType="email-address"
               autoCapitalize="none"
-              error={errors.email?.message}
             />
           )}
         />
@@ -95,7 +93,6 @@ export default function LoginScreen() {
               onChangeText={onChange}
               onBlur={onBlur}
               secureTextEntry
-              error={errors.password?.message}
             />
           )}
         />

@@ -43,9 +43,6 @@ export default function RegisterScreen() {
     });
   };
   
-  const handleSubmit = () => {
-    console.log('Register data:', registerData);
-  };
   
   return (
     <>
