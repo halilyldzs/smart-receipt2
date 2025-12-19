@@ -1,24 +1,43 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
+import '@/assets/css/global.css';
+import NavigationBackButton from '@/components/Layout/NavigationBackButton';
+import { ThemeProvider, useTheme } from '@/contexts/theme-context';
+import { DarkTheme, DefaultTheme, ThemeProvider as NavigationThemeProvider } from '@react-navigation/native';
 import { Stack } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
+import React from 'react';
 import 'react-native-reanimated';
 
-import { useColorScheme } from '@/hooks/use-color-scheme';
 
-export const unstable_settings = {
-  anchor: '(tabs)',
-};
-
-export default function RootLayout() {
-  const colorScheme = useColorScheme();
+function RootLayoutNav() {
+  const { colorScheme } = useTheme();
 
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
-      </Stack>
-      <StatusBar style="auto" />
+    <NavigationThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
+      <Stack
+        screenOptions={{
+          headerShown: true,
+          headerTransparent: false, // false yap
+          headerStyle: {
+            backgroundColor: colorScheme === 'dark' ? '#121511' : '#ffffff', // Theme'e göre ayarla
+          },
+          headerTintColor: colorScheme === 'dark' ? '#ffffff' : '#000000',
+          headerBackTitle: '',
+          headerTitle: '',
+          headerLeft: () => <NavigationBackButton />,
+          headerShadowVisible: false, // Alt çizgiyi kaldır
+          animation: 'slide_from_right',
+          contentStyle: {
+            backgroundColor: colorScheme === 'dark' ? '#121511' : '#ffffff',
+          },
+        }}
+      />
+    </NavigationThemeProvider>
+  );
+}
+
+export default function RootLayout() {
+  return (
+    <ThemeProvider>
+      <RootLayoutNav />
     </ThemeProvider>
   );
 }

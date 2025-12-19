@@ -1,0 +1,75 @@
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/preflight.css" layer(base);
+@import "tailwindcss/utilities.css";
+ 
+@import "nativewind/theme";
+
+@theme {
+  /* Font Families */
+  --font-inter: Inter, system-ui, -apple-system, sans-serif;
+  --font-alfa-slab-one: AlfaSlabOne;
+
+  --color-primary-50: #f4fce9;
+  --color-primary-100: #e7f9d3;
+  --color-primary-200: #d0f3a7;
+  --color-primary-300: #b9ed7b;
+  --color-primary-400: #a9eb5f;
+  --color-primary-500: #9fe870;
+  --color-primary-600: #7fcf4a;
+  --color-primary-700: #5fb624;
+  --color-primary-800: #479618;
+  --color-primary-900: #163300;
+
+  --color-secondary-orange: #ffc091;
+  --color-secondary-yellow: #ffeb69;
+  --color-secondary-blue: #a0e1e1;
+  --color-secondary-pink: #ffd7ef;
+  --color-secondary-purple: #260a2f;
+  --color-secondary-gold: #3a341c;
+  --color-secondary-maroon: #320707;
+
+  --color-success: #2f5711;
+  --color-success-light: #9fe870;
+  --color-warning: #edc843;
+  --color-error: #ef4444;
+
+  --color-content-primary: #0e0f0c;
+  --color-content-secondary: #454745;
+  --color-content-tertiary: #6a6c6a;
+  --color-content-link: #163300;
+
+  --color-interactive-primary: #163300;
+  --color-interactive-accent: #9fe870;
+  --color-interactive-secondary: #868685;
+
+  --color-background-screen: #ffffff;
+  --color-background-elevated: #ffffff;
+  --color-background-neutral: rgb(22 51 0 / 0.14);
+  --color-background-overlay: rgb(22 51 0 / 0.14);
+
+  --color-border-neutral: rgb(14 15 12 / 0.12);
+  --color-border-overlay: rgb(14 15 12 / 0.12);
+
+  --color-base-contrast: #ffffff;
+  --color-base-light: #121511;
+  --color-base-dark: #121511;
+
+  /* Input Design System - Based on Frame 5871 */
+  --input-height: 56px;
+  --input-padding-x: 16px;
+  --input-padding-y: 0px;
+  --input-border-width: 1px;
+  --input-border-color: #868685; /* Interactive Secondary */
+  --input-border-radius: 10px;
+  --input-font-size: 16px;
+  --input-font-weight: 400;
+  --input-line-height: 1.5;
+
+
+  /* Label Design System - Based on Frame 5871 */
+  --label-font-size: 14px;
+  --label-font-weight: 400;
+  --label-line-height: 22px;
+  --label-letter-spacing: 0.01em;
+  --label-color: #454745;
+}
